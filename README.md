@@ -43,22 +43,19 @@
 
 ---
 
-## ✨ What's New in v1.5.1
+## ✨ What's New in v1.6.0
 
-This update focuses on **real-world stability across different internet providers** — especially mobile networks that slow down uploads or drop multiple connections — while keeping everything fast on open home connections.
-
-- 📶 **Ready-to-use links for every network type (zero extra setup):** Different providers behave differently. Your panel now automatically creates separate ready links for **Fast / Home Internet**, **Mobile Single-Channel** (great when a mobile carrier throttles upload or drops parallel connections), **Mobile Multi-Channel**, and optional **HTTPS-Only** (when WebSocket is blocked). Add the ones you need in Telegram and switch with one tap.
-- 🎛️ **Change settings live from your panel (optional free KV):** Want to switch your **existing main link** between Fast and Mobile modes without making new links or redeploying? Attach a free Cloudflare KV (`SETTINGS_KV`, takes 30 seconds, no credit card) and save changes directly in your panel.
-- 🔁 **Smoother uploads & automatic fallback:** On slow mobile connections, photos, voice notes, and files are sent in smaller pieces so chats don't freeze or time out. If multi-channel mode fails to open, it automatically and safely falls back to single-channel mode without losing messages.
-- 🧭 **Smarter connection to Telegram servers:** If port `443` to a Telegram data center is slow or unreachable, the Worker automatically tries different IPs and backup ports (`80`, `5222`) instead of getting stuck.
-- 🕵️ **Better camouflage against scanners:** Automated probes checking hidden paths (`/?bridge=...`, `/api/v1/session`, `/api/v1/ws`, `/health`) now see the normal website instead of telltale error pages.
-- 🩺 **Clear 5-step diagnostics (`/status`):** Shows step by step where a connection stopped (reaching Cloudflare → bridge → session → WebSocket/HTTPS → Telegram) without ever storing passwords, secrets, or user IPs.
-- 🔒 **Optional real HTTPS mode (`PROXY_DO`):** For networks that block WebSocket completely while allowing normal HTTPS, you can optionally attach a free SQLite Durable Object. Without it, the panel stays honest and never pretends HTTPS mode is active.
-- ✅ **Your old links keep working:** All previous secrets and links are 100% compatible. Just paste the new `worker.js` and click **Deploy**.
+- 🔮 **New Dual-Mode Control Panel & "Tunnel Mode — Coming Soon" Preview:** ProxyGosha now features a refreshed sticky header and top teaser bar letting you switch smoothly between **Direct Mode** *(100% active right now on Cloudflare's free tier, zero server needed)* and a dark Glassmorphism **⚡ Tunnel Mode (Coming Soon)** preview — showcasing upcoming domestic bridge relay support, live status monitoring, and Smart Anti-DPI tools currently in final testing.
+- 🧭 **Refreshed UX & Universal Navigation (Zero-JS):** Sticky frosted header bar, consistent **Back / Refresh / Top** navigation across your panel, `/status`, and `/setup`, one-click select-all textboxes, and responsive **4-card KPI stats** on `/status` *(using relative links so `ADMIN_KEY` never appears in `/status` HTML)*.
+- 📶 **Ready-to-use links for every network type (zero extra setup):** Separate ready links for **Fast / Home Internet**, **Mobile Single-Channel** (great when a mobile carrier throttles upload or drops parallel connections), **Mobile Multi-Channel**, and optional **HTTPS-Only** (when WebSocket is blocked).
+- 🎛️ **Change settings live from your panel (optional free KV):** Attach a free Cloudflare KV (`SETTINGS_KV`, takes 30 seconds, no credit card) to switch your main link live directly from the panel without redeploying.
+- 🕵️ **Better camouflage & 5-stage `/status` diagnostics:** Automated probes checking hidden routes see the normal website, and `/status` breaks down every stage cleanly without ever storing passwords, secrets, or user IPs.
+- ✅ **100% free & backward compatible:** Direct Mode keeps running completely free with no server required, and all existing links keep working.
 
 <details>
-<summary><b>Previous releases (v1.2.3 &amp; v1.2.2)</b></summary>
+<summary><b>Previous releases (v1.5.1, v1.2.3 &amp; v1.2.2)</b></summary>
 
+- **v1.5.1:** Added Per-Operator Profile links (`fast`, `mobile-mux`, `mobile-lanes`, `https-do`), live Panel settings via optional free `SETTINGS_KV`, mobile low-upload pacing, anti-probing hardening, and 5-stage `/status` diagnostics.
 - **v1.2.3:** Fixed Cloudflare **Error 1101** by wrapping every route safely so unexpected errors show the normal decoy page instead of a Cloudflare crash screen, improved error logging, and made `DECOY_URL` safer for unusual HTTP status codes.
 - **v1.2.2:** Fixed socket leaks on timeouts, updated official Telegram DC IPs, added upstream batching to reduce CPU usage, and introduced the `/<ADMIN_KEY>/status` page (thanks to EmadReza).
 

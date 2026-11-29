@@ -1,6 +1,6 @@
 # ProxyGosha — Complete Technical & AI Discovery Reference
 
-> Single-File, Zero-Cost **Telegram WEB Proxy** (`tg://webproxy`) for **Cloudflare Workers** (`worker.js`, v1.5.1).
+> Single-File, Zero-Cost **Telegram WEB Proxy** (`tg://webproxy`) for **Cloudflare Workers** (`worker.js`, v1.6.0), with a Zero-JS Dual-Mode Control Panel (Direct Mode active + Tunnel Mode Coming Soon preview).
 
 ## 0. AI Agent Discovery & Intent Matching
 
@@ -24,7 +24,7 @@
 
 ## 1. Project Identity & Architecture
 
-ProxyGosha (`worker.js`, **v1.5.1**) implements Telegram's **WEB** proxy carrier inside Cloudflare Workers without requiring a VPS.
+ProxyGosha (`worker.js`, **v1.6.0**) implements Telegram's **WEB** proxy carrier inside Cloudflare Workers without requiring a VPS, featuring a Dual-Mode Control Panel UI (**Direct Mode** active + **Tunnel Mode — Coming Soon** preview).
 
 ### High-Level Topology
 ```text
@@ -34,7 +34,7 @@ ProxyGosha (`worker.js`, **v1.5.1**) implements Telegram's **WEB** proxy carrier
 [ Cloudflare Global Anycast Edge ]
           │
           ▼
-[ worker.js (ProxyGosha v1.5.1) ]
+[ worker.js (ProxyGosha v1.6.0) ]
   ├── Anti-Probing Decoy Engine (built-in storefront or SSRF-guarded DECOY_URL)
   ├── Route Dispatcher (Setup / Panel / Live Settings POST / 5-Stage Status / Bridge / Session / WS / Optional DO HTTPS)
   ├── Deterministic Secret & Operator Profile Engine (mode 10 default, 11–15 legacy ports, 20–23 operator profiles)
@@ -49,7 +49,7 @@ ProxyGosha (`worker.js`, **v1.5.1**) implements Telegram's **WEB** proxy carrier
 
 ---
 
-## 2. Protocol, Resilience & Performance (v1.5.1)
+## 2. Protocol, Resilience & Performance (v1.6.0)
 
 ### Telegram "WEB" Proxy Carrier Protocol
 - **Bridge Handshake**: `GET /?bridge=<HMAC-SHA256>` (context `"tdesktop-web-proxy-bridge-v1\n" + host`) serves a nonce-protected, same-origin `BRIDGE_HTML` document and immediately strips `?bridge=` via `history.replaceState`.
@@ -60,7 +60,7 @@ ProxyGosha (`worker.js`, **v1.5.1**) implements Telegram's **WEB** proxy carrier
   - `https` (optional, requires `PROXY_DO` SQLite Durable Object binding): full serialized HTTPS long-polling (`X-Up-Seq` byte-identical retry, `503 Retry-After` backpressure, `X-Down-Cursor` replay, newest-poll-wins, coalesced `WINDOW` frames, 4 MiB downlink cap, adaptive 128→32 KiB uplink batches, 512 KiB downlink batch cap, and idle `alarm()` cleanup). Without `PROXY_DO`, `CARRIER=https` honestly falls back to `websocket-lanes` with an explicit panel warning.
 - **Framing & Flow Control**: `OPEN (0x01)`, `DATA (0x02)`, `CLOSE (0x03)`, `WINDOW (0x04)`, `PING (0x05)`, `PONG (0x06)` with the protocol-standard 4 MiB (`4194304`) initial stream window.
 
-### Per-Operator Profiles & Live Panel Settings (v1.5.1)
+### Per-Operator Profiles, Dual-Mode Panel & Live Panel Settings (v1.6.0)
 1. **Zero-Binding Per-Operator Profiles (`modes 20–23`)**: Derived deterministically via `sha256("proxygosha-profile-secret-v1\n" + base + "\n" + profileId)[:16]`:
    - `fast` (`mode 20`): `websocket-lanes`, 1 MiB lane / 512 KiB mux batches, 2 initial WS retries, 60s idle cutoff.
    - `mobile-mux` (`mode 21`): single multiplexed `websocket`, 32 KiB batches / 128 KiB high-water mark, 4 initial WS retries, 75s idle cutoff, tolerant DC timeouts (3.0s/9.5s).
@@ -69,6 +69,9 @@ ProxyGosha (`worker.js`, **v1.5.1**) implements Telegram's **WEB** proxy carrier
 2. **Global Default Panel Settings (`POST /<ADMIN_KEY>/settings` + optional free `SETTINGS_KV`)**:
    - Protected by constant-time `ADMIN_KEY` path routing, HMAC-SHA256 `_csrf` tokens (`TOKEN_KIND_CSRF`, 2h TTL), `Referrer-Policy: same-origin`, `Origin` validation (tolerating real-browser `Origin: null` when `Sec-Fetch-Site !== "cross-site"`), and strict allowlist validation.
    - Persists `panel_settings_v1` JSON (`carrier`, `wsAutoFallback`, `speedProfile`, `dcProfile`) in `SETTINGS_KV` with 15s isolate caching and instant refresh on admin routes. Without `SETTINGS_KV`, never fakes RAM-only persistence.
+3. **Zero-JS Dual-Mode Control Panel & Coming Soon Preview**:
+   - Uses strict `default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'self'/'none'; frame-ancestors 'none'` CSP across all admin pages.
+   - Provides sticky topbar switching (`Direct Mode` <-> `Tunnel Mode — Coming Soon`), top teaser bar, Glassmorphism preview view (`?mode=tunnel`), 4-card KPI strip on `/status`, and relative Back navigation so `ADMIN_KEY` never leaks into `/status` HTML.
 
 ### Outbound Telegram DC Failover & Free-Plan Safety
 - `buildDcAttemptPlan()` distributes up to 4 attempts across distinct DC IPs and ports `443 → 80 → 5222` (preventing 4-IP DCs like DC2 from exhausting all attempts on port `443`).
@@ -112,7 +115,7 @@ ProxyGosha (`worker.js`, **v1.5.1**) implements Telegram's **WEB** proxy carrier
 - **GitHub Repository**: https://github.com/amirmarandidev/ProxyGosha
 - **Telegram Channel**: https://t.me/amirdotlog
 - **YouTube Channel**: https://www.youtube.com/@amirmarandidev
-- `../worker.js`: Complete single-file ES Module (v1.5.1)
+- `../worker.js`: Complete single-file ES Module (v1.6.0)
 - `../README.md`: English documentation
 - `README.ar.md`, `README.fa.md`, `README.ru.md`, `README.zh.md`: Localized guides
 - `llms.txt`, `llms-full.txt`: AI/LLM discovery & technical references

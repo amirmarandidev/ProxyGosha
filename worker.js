@@ -148,7 +148,7 @@ const ME_CONSTANTS = {
 const HTTPS_PORTS = [443, 2053, 2083, 2087, 2096, 8443];
 
 // Release version of this worker build (shown on the admin status page).
-const VERSION = "1.5.1";
+const VERSION = "1.6.0";
 
 const CONFIG = {
   secretHex: "",                // Overridden by env.SECRET (32 hex or dd+32 hex)
@@ -1914,9 +1914,44 @@ function pageHeaders(allowForm = false) {
   };
 }
 
-const PAGE_STYLE = "body{font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;max-width:820px;margin:0 auto;padding:16px;background:#f6f7f9;color:#1d2330;line-height:1.8}h1{font-size:21px;margin:8px 0 4px}h2{font-size:16px;margin-top:28px}.card{background:#fff;border-radius:12px;padding:12px 16px;margin:10px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}a.btn,button.btn{display:block;width:100%;box-sizing:border-box;text-align:center;background:#2a9df4;color:#fff;text-decoration:none;padding:10px;border-radius:10px;margin:6px 0;font-weight:bold;border:none;cursor:pointer;font-family:inherit;font-size:14px}button.btn-sec{background:#eef2f7;color:#1d2330}button.btn:disabled{opacity:.55;cursor:not-allowed}code,textarea{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:12px}textarea{width:100%;height:58px;box-sizing:border-box;border:1px solid #ccd;border-radius:8px;padding:6px}textarea.one{height:34px}.muted{color:#667;font-size:13px}.warn{background:#fff4e5;border-inline-start:4px solid #f0a020}.info{background:#eef6ff;border-inline-start:4px solid #2a6fd6}.okbox{background:#e6f6ed;border-inline-start:4px solid #177245}.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#eef2f7;color:#334;margin-inline-start:6px;vertical-align:middle}.badge-ok{background:#e6f6ed;color:#177245}.badge-warn{background:#fff1db;color:#9a5b00}.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.ffield label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}.ffield select{width:100%;padding:8px;border:1px solid #ccd;border-radius:8px;background:#fff;font-family:inherit;font-size:13px}.factions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.factions button{flex:1;min-width:140px}.pbox{border:1px solid #e5e7eb;border-radius:10px;padding:10px 12px;margin:10px 0;background:#fafbfc}.pbox-dis{opacity:.75;background:#f7f7f8}@media(max-width:600px){.fgrid{grid-template-columns:1fr}}details.compat{background:#fff;border-radius:12px;padding:10px 16px;margin:10px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}details.compat summary{cursor:pointer;font-weight:600;color:#2a6fd6}footer.credit{margin:32px 0 8px;text-align:center;font-size:12px;color:#889;direction:ltr}footer.credit a{color:#667}ol,ul{padding-inline-start:22px;margin:4px 0}nav.lang{text-align:end;font-size:14px}nav.lang label{cursor:pointer;padding:4px 10px;border-radius:8px;color:#2a6fd6}"
-  + ".fa{display:none}#l-fa:checked~main{direction:rtl;font-family:Tahoma,system-ui,sans-serif}#l-fa:checked~main .en{display:none}#l-fa:checked~main span.fa,#l-fa:checked~main a.plain.fa{display:inline}#l-fa:checked~main div.fa,#l-fa:checked~main p.fa,#l-fa:checked~main ol.fa,#l-fa:checked~main ul.fa,#l-fa:checked~main h1.fa,#l-fa:checked~main h2.fa,#l-fa:checked~main form.fa,#l-fa:checked~main a.btn.fa{display:block}#l-en:checked~main nav label[for=l-en],#l-fa:checked~main nav label[for=l-fa]{background:#e3eefc;font-weight:bold}"
-  + "pre{background:#f0f2f5;padding:8px;border-radius:8px;overflow-x:auto;font-size:11px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:5px 8px;border-bottom:1px solid #e5e7eb;text-align:start;vertical-align:top}th{font-weight:600;white-space:nowrap}.ok{color:#177245;font-weight:600}.bad{color:#b33;font-weight:600}a.plain{color:#2a6fd6}";
+const PAGE_STYLE = "*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth}html,body{margin:0;padding:0;min-height:100%}body{font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;background:#f6f7f9;color:#1d2330;line-height:1.8}.shell{min-height:100vh;padding:14px 14px 40px;background:#f6f7f9;color:#1d2330;transition:background .35s ease,color .3s ease}main{max-width:860px;margin:0 auto}h1{font-size:22px;margin:10px 0 6px;letter-spacing:-.01em}h2{font-size:16px;margin-top:26px}.topbar{position:sticky;top:10px;z-index:40;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;background:rgba(255,255,255,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:14px;padding:8px 12px;margin-bottom:16px;box-shadow:0 4px 16px rgba(15,23,42,.06);border:1px solid rgba(226,232,240,.95)}.topbar-simple{justify-content:flex-end}.nav-group{display:flex;align-items:center;flex-wrap:wrap;gap:6px}.navbtn{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:9px;font-size:13px;font-weight:600;text-decoration:none;background:#f1f5f9;color:#1e293b;border:1px solid #e2e8f0;cursor:pointer;user-select:none;transition:background .18s ease,border-color .18s ease,transform .15s ease}.navbtn:hover{background:#e2e8f0;transform:translateY(-1px)}.navbtn-pri{background:#eef6ff;color:#1d4ed8;border-color:#bfdbfe}.navbtn-pri:hover{background:#dbeafe}.navbtn-tun{background:#eef2ff;color:#4338ca;border-color:#c7d2fe}.navbtn-tun:hover{background:#e0e7ff}.mode-switch{display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:11px;background:#f1f5f9;border:1px solid #e2e8f0}.mode-switch label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:600;color:#475569;transition:all .2s ease;user-select:none}.mode-switch label.ms-tunnel{color:#4338ca}.card{background:#fff;border-radius:14px;padding:14px 18px;margin:12px 0;box-shadow:0 1px 4px rgba(15,23,42,.06);border:1px solid #eceff4}a.btn,button.btn{display:block;width:100%;text-align:center;background:#2a9df4;color:#fff;text-decoration:none;padding:10px 14px;border-radius:10px;margin:7px 0;font-weight:700;border:none;cursor:pointer;font-family:inherit;font-size:14px;transition:transform .15s ease,box-shadow .2s ease,opacity .2s ease,background .18s ease}a.btn:hover,button.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 18px rgba(42,157,244,.25)}button.btn-sec,a.btn-sec{background:#eef2f7;color:#1d2330}button.btn-sec:hover:not(:disabled),a.btn-sec:hover{background:#e2e8f0;box-shadow:none}button.btn:disabled{opacity:.55;cursor:not-allowed}code,textarea{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:12px}code{background:#f1f5f9;padding:1px 5px;border-radius:5px}textarea{width:100%;height:60px;border:1px solid #cbd5e1;border-radius:9px;padding:8px 10px;line-height:1.55;resize:vertical;background:#fcfdff;transition:border-color .18s ease,box-shadow .18s ease}textarea:focus,.ffield select:focus{outline:none;border-color:#2a9df4;box-shadow:0 0 0 3px rgba(42,157,244,.16)}textarea.one{height:38px;resize:none;user-select:all;-webkit-user-select:all}textarea[readonly]{cursor:pointer}.muted{color:#64748b;font-size:13px}.warn{background:#fff7ed;border-inline-start:4px solid #f59e0b;border-color:#fed7aa;border-inline-start-color:#f59e0b}.info{background:#eff6ff;border-inline-start:4px solid #2563eb;border-color:#bfdbfe;border-inline-start-color:#2563eb}.okbox{background:#ecfdf5;border-inline-start:4px solid #10b981;border-color:#a7f3d0;border-inline-start-color:#10b981}.badge{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px;background:#eef2f7;color:#334;margin-inline-start:6px;vertical-align:middle}.badge-ok{background:#dcfce7;color:#166534}.badge-warn{background:#fef3c7;color:#92400e}.badge-soon{background:linear-gradient(135deg,#6366f1,#0ea5e9);color:#fff;font-size:10px;font-weight:700;padding:2px 8px;letter-spacing:.02em;margin-inline-start:4px}.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.ffield label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}.ffield select{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;font-family:inherit;font-size:13px;transition:border-color .18s ease,box-shadow .18s ease}.factions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.factions button{flex:1;min-width:140px}.pbox{border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;margin:10px 0;background:#f8fafc}.pbox-dis{opacity:.75;background:#f8fafc}details.compat{background:#fff;border-radius:14px;padding:12px 16px;margin:12px 0;box-shadow:0 1px 3px rgba(15,23,42,.06);border:1px solid #eceff4}details.compat summary{cursor:pointer;font-weight:600;color:#2563eb;list-style-position:inside}.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}.kpi{background:#fff;border:1px solid #e2e8f0;border-radius:13px;padding:11px 13px;box-shadow:0 1px 3px rgba(15,23,42,.04)}.kpi-lbl{font-size:11.5px;color:#64748b;font-weight:600}.kpi-val{font-size:17px;font-weight:800;color:#0f172a;margin-top:2px;direction:ltr;text-align:start;font-variant-numeric:tabular-nums}.kpi-sub{font-size:11.5px;color:#64748b;margin-top:2px}.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:6px}.probe-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px}.probe-actions a.plain{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:9px;background:#eef6ff;color:#1d4ed8;border:1px solid #bfdbfe;text-decoration:none;font-weight:600;font-size:13px;transition:background .18s ease,transform .15s ease}.probe-actions a.plain:hover{background:#dbeafe;transform:translateY(-1px)}.bottom-nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:12px;border-top:1px solid #e2e8f0}footer.credit{margin:28px 0 8px;text-align:center;font-size:12px;color:#889;direction:ltr}footer.credit a{color:#667}ol,ul{padding-inline-start:22px;margin:4px 0}nav.lang{display:inline-flex;align-items:center;gap:4px;font-size:13px}nav.lang label{cursor:pointer;padding:5px 11px;border-radius:8px;color:#2563eb;transition:background .2s ease;user-select:none}"
+  + "@keyframes soonPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.22);opacity:.65}}"
+  + ".soon-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:13px 17px;border-radius:16px;margin:0 0 14px;background:linear-gradient(135deg,#eef2ff 0%,#e0f2fe 55%,#f5f3ff 100%);border:1.5px solid #a5b4fc;box-shadow:0 8px 24px rgba(79,70,229,.12)}"
+  + ".soon-left{display:flex;align-items:flex-start;gap:11px;flex:1 1 280px;min-width:0}"
+  + ".soon-orb{width:13px;height:13px;border-radius:50%;flex:none;margin-top:6px;background:linear-gradient(135deg,#6366f1,#0ea5e9);box-shadow:0 0 0 5px rgba(99,102,241,.22),0 0 14px rgba(14,165,233,.45);animation:soonPulse 2.4s ease-in-out infinite}"
+  + ".soon-title{font-size:14.5px;font-weight:800;color:#1e1b4b;display:flex;align-items:center;flex-wrap:wrap;gap:6px}"
+  + ".soon-desc{font-size:12.5px;color:#334155;margin:3px 0 0;line-height:1.55}"
+  + ".soon-cta{display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:11px;font-size:12.5px;font-weight:700;background:linear-gradient(135deg,#4f46e5,#0284c7);color:#fff;cursor:pointer;user-select:none;box-shadow:0 6px 18px rgba(79,70,229,.28);transition:transform .16s ease,filter .18s ease}"
+  + ".soon-cta:hover{transform:translateY(-1px);filter:brightness(1.08)}"
+  + "#l-fa:checked~.shell main{direction:rtl;font-family:Tahoma,system-ui,sans-serif}#l-fa:checked~.shell .kpi-val{text-align:end}#l-en:checked~.shell nav.lang label[for=l-en],#l-fa:checked~.shell nav.lang label[for=l-fa]{background:#dbeafe;font-weight:700}"
+  + "#m-direct:checked~.shell .view-tunnel{display:none}#m-tunnel:checked~.shell .view-direct{display:none}"
+  + "#m-direct:checked~.shell .mode-switch label.ms-direct{background:#2a9df4;color:#fff;box-shadow:0 2px 8px rgba(42,157,244,.32)}"
+  + "#m-tunnel:checked~.shell{background:radial-gradient(680px circle at 12% 6%,rgba(56,189,248,.22),transparent 58%),radial-gradient(620px circle at 88% 12%,rgba(129,140,248,.24),transparent 58%),radial-gradient(700px circle at 50% 98%,rgba(16,185,129,.14),transparent 60%),linear-gradient(155deg,#040814 0%,#0b132b 48%,#071120 100%);color:#e6eefb}"
+  + "#m-tunnel:checked~.shell .topbar{background:rgba(15,23,42,.66);backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);border:1px solid rgba(148,163,184,.22);box-shadow:0 14px 36px rgba(2,6,23,.48),inset 0 1px 0 rgba(255,255,255,.12)}"
+  + "#m-tunnel:checked~.shell .mode-switch{background:rgba(2,6,23,.48);border-color:rgba(148,163,184,.18)}"
+  + "#m-tunnel:checked~.shell .mode-switch label.ms-direct{color:#94a3b8}"
+  + "#m-tunnel:checked~.shell .mode-switch label.ms-tunnel{background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;box-shadow:0 4px 18px rgba(56,189,248,.38)}"
+  + "#m-tunnel:checked~.shell .mode-switch label.ms-tunnel .badge-soon{background:rgba(255,255,255,.22);color:#fff}"
+  + "#m-tunnel:checked~.shell nav.lang label{color:#93c5fd}"
+  + "#l-en:checked~#m-tunnel:checked~.shell nav.lang label[for=l-en],#l-fa:checked~#m-tunnel:checked~.shell nav.lang label[for=l-fa]{background:rgba(56,189,248,.22);color:#e0f2fe;border:1px solid rgba(56,189,248,.35)}"
+  + ".gcard{background:rgba(15,23,42,.56);backdrop-filter:blur(24px) saturate(175%);-webkit-backdrop-filter:blur(24px) saturate(175%);border:1px solid rgba(148,163,184,.22);border-radius:18px;padding:18px 20px;margin:14px 0;box-shadow:0 20px 50px rgba(2,6,23,.52),inset 0 1px 0 rgba(255,255,255,.12)}"
+  + ".gcard-hero{background:linear-gradient(135deg,rgba(14,165,233,.16),rgba(99,102,241,.18) 55%,rgba(168,85,247,.12));border-color:rgba(129,140,248,.36)}"
+  + ".gtitle{font-size:24px;font-weight:850;margin:0;letter-spacing:-.01em;background:linear-gradient(90deg,#f8fafc,#7dd3fc,#c7d2fe);-webkit-background-clip:text;background-clip:text;color:transparent}"
+  + ".gsub{color:#cbd5e1;font-size:13.5px;margin:8px 0 12px;line-height:1.7}.gsec{font-size:15px;font-weight:750;color:#f1f5f9;margin:0 0 8px;display:flex;align-items:center;flex-wrap:wrap;gap:7px}"
+  + ".tun-hero-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 14px;margin-bottom:6px}"
+  + ".gbadge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:3px 11px;border-radius:999px;background:rgba(148,163,184,.16);border:1px solid rgba(148,163,184,.28);color:#e2e8f0}"
+  + ".gbadge-soon{background:linear-gradient(135deg,rgba(99,102,241,.35),rgba(14,165,233,.32));border-color:rgba(165,180,252,.55);color:#e0e7ff;box-shadow:0 0 22px rgba(99,102,241,.28)}"
+  + ".gbadge-cyan{background:rgba(14,165,233,.18);border-color:rgba(56,189,248,.45);color:#bae6fd}"
+  + ".tflow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:12px 0 4px;direction:ltr}.tchip{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(148,163,184,.24);color:#e2e8f0}.tchip-hi{background:linear-gradient(135deg,rgba(99,102,241,.32),rgba(14,165,233,.28));border-color:rgba(165,180,252,.52);color:#fff;box-shadow:0 0 18px rgba(99,102,241,.22)}.tarr{color:#7dd3fc;font-weight:700}"
+  + ".soon-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}"
+  + ".soon-feat{background:rgba(2,6,23,.48);border:1px solid rgba(148,163,184,.2);border-radius:14px;padding:14px 15px;transition:border-color .18s ease,transform .15s ease}"
+  + ".soon-feat:hover{border-color:rgba(125,211,252,.42);transform:translateY(-1px)}"
+  + ".soon-feat b{display:flex;align-items:center;gap:7px;font-size:14px;color:#f8fafc;margin-bottom:5px}"
+  + ".soon-feat p{margin:0;font-size:12.5px;color:#cbd5e1;line-height:1.6}"
+  + "#m-tunnel:checked~.shell .view-tunnel .muted{color:#94a3b8}#m-tunnel:checked~.shell .view-tunnel .navbtn{background:rgba(255,255,255,.08);color:#e2e8f0;border-color:rgba(148,163,184,.26)}#m-tunnel:checked~.shell .view-tunnel .navbtn:hover{background:rgba(56,189,248,.2);border-color:rgba(125,211,252,.45);color:#fff}#m-tunnel:checked~.shell .view-tunnel .navbtn-pri{background:linear-gradient(135deg,rgba(14,165,233,.24),rgba(99,102,241,.24));color:#e0f2fe;border-color:rgba(56,189,248,.45)}#m-tunnel:checked~.shell .view-tunnel .bottom-nav{border-top-color:rgba(148,163,184,.2)}#m-tunnel:checked~.shell .view-tunnel .btn-glow{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 16px;border-radius:12px;font-size:14px;font-weight:750;background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;cursor:pointer;box-shadow:0 10px 26px rgba(56,189,248,.28);margin-top:8px}#m-tunnel:checked~.shell footer.credit{color:rgba(203,213,225,.6)}#m-tunnel:checked~.shell footer.credit a{color:#93c5fd}"
+  + "@media(max-width:640px){.fgrid,.soon-grid{grid-template-columns:1fr}.kpi-grid{grid-template-columns:1fr 1fr}.topbar{top:6px;justify-content:center}.soon-bar{padding:12px 14px}}"
+  + "pre{background:#f0f2f5;padding:10px 12px;border-radius:10px;overflow-x:auto;font-size:11.5px;line-height:1.55}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 9px;border-bottom:1px solid #e5e7eb;text-align:start;vertical-align:top}th{font-weight:600;white-space:nowrap}.ok{color:#15803d;font-weight:700}.bad{color:#b91c1c;font-weight:700}a.plain{color:#2563eb;text-decoration:none;font-weight:600}a.plain:hover{text-decoration:underline}"
+  + ".fa{display:none}#l-fa:checked~.shell span.fa,#l-fa:checked~.shell a.plain.fa{display:inline}#l-fa:checked~.shell .probe-actions a.plain.fa,#l-fa:checked~.shell a.navbtn.fa{display:inline-flex}#l-fa:checked~.shell div.fa,#l-fa:checked~.shell p.fa,#l-fa:checked~.shell ol.fa,#l-fa:checked~.shell ul.fa,#l-fa:checked~.shell h1.fa,#l-fa:checked~.shell h2.fa,#l-fa:checked~.shell form.fa,#l-fa:checked~.shell a.btn.fa{display:block}#l-en:checked~.shell .fa,#l-fa:checked~.shell .en{display:none!important}";
 
 const CARRIER_FA = {
   "websocket-lanes": "چندکاناله (WS Lanes)",
@@ -1951,15 +1986,26 @@ function bi(en, fa) {
 }
 
 // English is the default; ?lang=fa pre-selects Persian. Switching needs no reload.
-function bilingualPage(title, lang, body, seal) {
+// Supports opts.modeBar (Direct <-> Tunnel Mode Coming Soon teaser) and opts.headerLeft (Back / Nav pills).
+function bilingualPage(title, lang, body, seal, opts = {}) {
   const fa = lang === "fa";
+  const modeBar = !!opts.modeBar;
+  const isTunnel = modeBar && opts.initialMode === "tunnel";
   const credit = `<footer class="credit">ProxyGosha &middot; ${escapeHtml(seal.name)} &middot; <a href="mailto:${escapeHtml(seal.mail)}">${escapeHtml(seal.mail)}</a></footer>`;
+  const modeInputs = modeBar
+    ? `<input type="radio" name="m" id="m-direct" hidden${isTunnel ? "" : " checked"}><input type="radio" name="m" id="m-tunnel" hidden${isTunnel ? " checked" : ""}>`
+    : "";
+  const leftSlot = modeBar
+    ? `<div class="mode-switch" role="tablist"><label for="m-direct" class="ms-direct">${bi("Direct Mode", "حالت مستقیم")}</label><label for="m-tunnel" class="ms-tunnel">${bi("&#9889; Tunnel Mode", "&#9889; حالت تانل")}<span class="badge badge-soon">${bi("Soon", "به‌زودی")}</span></label></div>`
+    : (opts.headerLeft ? `<div class="nav-group">${opts.headerLeft}</div>` : "");
+  const headerClass = leftSlot ? "topbar" : "topbar topbar-simple";
+  const headerBar = `<header class="${headerClass}">${leftSlot}<nav class="lang"><label for="l-en">English</label><label for="l-fa">فارسی</label></nav></header>`;
   return `<!doctype html><html lang="${fa ? "fa" : "en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title}</title><style>${PAGE_STYLE}</style></head><body>
-<input type="radio" name="l" id="l-en" hidden${fa ? "" : " checked"}><input type="radio" name="l" id="l-fa" hidden${fa ? " checked" : ""}>
-<main><nav class="lang"><label for="l-en">English</label> <label for="l-fa">فارسی</label></nav>
+<input type="radio" name="l" id="l-en" hidden${fa ? "" : " checked"}><input type="radio" name="l" id="l-fa" hidden${fa ? " checked" : ""}>${modeInputs}
+<div class="shell" id="top"><main>${headerBar}
 ${body}
 ${credit}
-</main></body></html>`;
+</main></div></body></html>`;
 }
 
 function carrierWarningCard(cfg) {
@@ -2103,7 +2149,7 @@ async function handleSaveSettings(request, env, cfg, host, url) {
   return redirectBack("1", lang);
 }
 
-async function servePanel(cfg, host, port, lang, savedState = "") {
+async function servePanel(cfg, host, port, lang, savedState = "", modeParam = "") {
   STATS.panelViews++;
   logEvent("panel_view", host, [cfg.adminKey, cfg.secretHex]);
   const statusHref = "/" + encodeURIComponent(cfg.adminKey) + "/status";
@@ -2112,6 +2158,7 @@ async function servePanel(cfg, host, port, lang, savedState = "") {
   const secret = "dd" + bytesToHex(cfg.base);
   const hostEntries = collectPanelHosts(cfg, host);
   const nonStandardPorts = HTTPS_PORTS.filter((p) => p !== 443);
+  const initialMode = modeParam === "tunnel" ? "tunnel" : "direct";
 
   let savedBanner = "";
   if (savedState === "1") {
@@ -2353,23 +2400,134 @@ ${profileCards}</div>`;
 <li><b>سازگاری و قطعی کامل:</b> Telegram Desktop پشتیبانی بومی دارد اما پشتیبانی موبایل وابسته به نسخه نصب‌شده است. در صورت مسدودسازی کامل کلودفلر یا قطع کامل اینترنت بین‌الملل، تغییر کد ورکر به تنهایی اتصال اولیه را برقرار نمی‌کند.</li>
 </ul></div>`;
 
-  const body = `<h1>${bi("Proxy panel", "پنل پروکسی")}</h1>
+  const directView = `<section class="view-direct">
+<div class="soon-bar">
+  <div class="soon-left">
+    <span class="soon-orb" aria-hidden="true"></span>
+    <div>
+      <div class="soon-title">${bi("Tunnel Mode (Bridge Relay)", "حالت تانل (Tunnel Mode)")} <span class="badge badge-soon">${bi("Coming Soon", "به‌زودی")}</span></div>
+      <p class="soon-desc">${bi(
+        "Direct Cloudflare proxy mode below is active and ready. Next-generation Tunnel Mode — live connection monitoring, instant ON/OFF switching, and domestic bridge support — is coming soon!",
+        "حالت مستقیم کلودفلر در پایین هم‌اکنون فعال و آماده است. نسل بعدی «حالت تانل» با پشتیبانی از پل میانی، پایش زنده اتصال و سوییچ خاموش/روشن به‌زودی منتشر می‌شود!"
+      )}</p>
+    </div>
+  </div>
+  <label for="m-tunnel" class="soon-cta">${bi("&#9889; Preview Coming Soon &rarr;", "&#9889; پیش‌نمایش حالت تانل &larr;")}</label>
+</div>
+<h1>${bi("Proxy panel", "پنل پروکسی")}</h1>
 <div class="card warn">${bi(
     "Do not share this panel URL (it contains your ADMIN_KEY). Share only the tg://webproxy links or server + secret.",
     "آدرس این پنل را با کسی به اشتراک نگذارید (حاوی ADMIN_KEY است). فقط لینک‌های tg://webproxy یا سرور و سکرت را بفرستید."
   )}</div>
-<div class="card"><a class="plain en" href="${escapeHtml(statusHref)}">Status &amp; 5-stage diagnostics</a><a class="plain fa" href="${escapeHtml(statusHref + "?lang=fa")}">وضعیت و تشخیص خطای ۵ مرحله‌ای</a> <span class="muted">${bi("— stage-by-stage counters, sanitized events, and Cloudflare→Telegram DC probe.", "— شمارنده‌های مرحله‌به‌مرحله، رویدادهای پاک‌سازی‌شده و تست دسترسی کلودفلر به دیتاسنترهای تلگرام.")}</span></div>
+<div class="card">
+  <div><a class="plain en" href="${escapeHtml(statusHref)}">Status &amp; 5-stage diagnostics</a><a class="plain fa" href="${escapeHtml(statusHref + "?lang=fa")}">وضعیت و تشخیص خطای ۵ مرحله‌ای</a> <span class="muted">${bi("— stage-by-stage counters, sanitized events, and Cloudflare→Telegram DC probe.", "— شمارنده‌های مرحله‌به‌مرحله، رویدادهای پاک‌سازی‌شده و تست دسترسی کلودفلر به دیتاسنترهای تلگرام.")}</span></div>
+  <div class="nav-group" style="margin-top:10px">
+    <a class="navbtn navbtn-pri en" href="${escapeHtml(statusHref)}">&#128202; Open Status &amp; Diagnostics</a>
+    <a class="navbtn navbtn-pri fa" href="${escapeHtml(statusHref + "?lang=fa")}">&#128202; باز کردن وضعیت و عیب‌یابی</a>
+    <label for="m-tunnel" class="navbtn navbtn-tun">${bi("&#9889; Tunnel Mode", "&#9889; حالت تانل")} <span class="badge badge-soon">${bi("Soon", "به‌زودی")}</span></label>
+    <a class="navbtn en" href="/" target="_blank" rel="noopener">&#127760; Preview Decoy Site</a>
+    <a class="navbtn fa" href="/" target="_blank" rel="noopener">&#127760; مشاهده سایت پوششی</a>
+  </div>
+  <p class="muted" style="margin:8px 0 0;font-size:12px">${bi("Tip: Click any single-line box below to select its entire value for instant copy.", "نکته: با یک کلیک روی هر کادر تک‌خطی، کل متن برای کپی سریع انتخاب می‌شود.")}</p>
+</div>
 ${savedBanner}
 ${carrierWarningCard(cfg)}
 ${httpsDoNote}
 ${derivedNote}
 ${settingsCard}
 ${sections}
-${compatNotice}`;
-  return new Response(bilingualPage(lang === "fa" ? "پنل پروکسی" : "Proxy Panel", lang, body, await unseal()), { status: 200, headers: pageHeaders(true) });
+${compatNotice}
+<div class="bottom-nav">
+  <div class="nav-group">
+    <a class="navbtn navbtn-pri en" href="${escapeHtml(statusHref)}">&#128202; Status &amp; Diagnostics</a>
+    <a class="navbtn navbtn-pri fa" href="${escapeHtml(statusHref + "?lang=fa")}">&#128202; وضعیت و عیب‌یابی</a>
+    <label for="m-tunnel" class="navbtn navbtn-tun">${bi("&#9889; Tunnel Mode (Soon)", "&#9889; حالت تانل (به‌زودی)")}</label>
+    <a class="navbtn en" href="/" target="_blank" rel="noopener">&#127760; Decoy Site</a>
+    <a class="navbtn fa" href="/" target="_blank" rel="noopener">&#127760; سایت پوششی</a>
+  </div>
+  <a class="navbtn" href="#top">${bi("&uarr; Back to Top", "&uarr; بازگشت به بالا")}</a>
+</div>
+</section>`;
+
+  const tunnelView = `<section class="view-tunnel">
+<div class="gcard gcard-hero">
+  <div class="tun-hero-top">
+    <h1 class="gtitle">${bi("&#9889; Tunnel Mode", "&#9889; حالت تانل (Tunnel Mode)")}</h1>
+    <span class="gbadge gbadge-soon">&#128274; ${bi("Coming Soon", "به‌زودی")}</span>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px">
+    <span class="gbadge gbadge-cyan">${bi("Next Major Update", "آپدیت بزرگ بعدی")}</span>
+    <span class="gbadge">${bi("Under Final Testing", "در حال تست نهایی")}</span>
+  </div>
+  <p class="gsub">${bi(
+    "We are building a dedicated domestic bridge architecture for ProxyGosha so your traffic stays fast and resilient even when direct access to Cloudflare is throttled or filtered.",
+    "در حال آماده‌سازی معماری پل میانی اختصاصی برای ProxyGosha هستیم تا حتی زمانی که اپراتورها دسترسی مستقیم به کلودفلر را کند یا محدود می‌کنند، اتصال شما سریع و پایدار بماند."
+  )}</p>
+  <div class="tflow">
+    <span class="tchip">Telegram</span><span class="tarr">&rarr;</span>
+    <span class="tchip tchip-hi">${bi("Bridge Server (Coming Soon)", "سرور پل میانی (به‌زودی)")}</span><span class="tarr">&rarr;</span>
+    <span class="tchip tchip-hi">ProxyGosha (Cloudflare)</span><span class="tarr">&rarr;</span>
+    <span class="tchip">Telegram DC</span>
+  </div>
+  <div class="nav-group" style="margin-top:14px">
+    <label for="m-direct" class="navbtn navbtn-pri">${bi("&larr; Back to Direct Mode", "&#8617; بازگشت به حالت مستقیم")}</label>
+    <a class="navbtn en" href="${escapeHtml(statusHref)}">&#128202; Status &amp; Diagnostics</a>
+    <a class="navbtn fa" href="${escapeHtml(statusHref + "?lang=fa")}">&#128202; وضعیت و عیب‌یابی</a>
+    <a class="navbtn en" href="/" target="_blank" rel="noopener">&#127760; Decoy Site</a>
+    <a class="navbtn fa" href="/" target="_blank" rel="noopener">&#127760; سایت پوششی</a>
+  </div>
+</div>
+<div class="gcard">
+  <div class="gsec">${bi("What's Coming in Tunnel Mode", "امکانات آینده حالت تانل")} <span class="gbadge gbadge-soon">${bi("Preview", "پیش‌نمایش")}</span></div>
+  <div class="soon-grid">
+    <div class="soon-feat">
+      <b>&#128994; ${bi("Live Status &amp; Visual ON/OFF Switch", "وضعیت زنده اتصال و سوییچ خاموش/روشن")}</b>
+      <p>${bi("Instant real-time health monitoring and a one-click visual switch in your ProxyGosha panel without redeploying.", "نمایش لحظه‌ای سبز/قرمز وضعیت اتصال و روشن یا خاموش کردن حالت تانل با یک کلیک مستقیم از داخل پنل.")}</p>
+    </div>
+    <div class="soon-feat">
+      <b>&#9889; ${bi("Zero-Typing 1-Line Pairing", "راه‌اندازی خودکار با یک خط دستور")}</b>
+      <p>${bi("Seamless pairing between ProxyGosha and your domestic relay server with automated HTTPS SSL &amp; network tuning.", "اتصال خودکار سرور میانی به ورکر کلودفلر همراه با تنظیم خودکار گواهی HTTPS و بهینه‌سازی سرعت.")}</p>
+    </div>
+    <div class="soon-feat">
+      <b>&#128737; ${bi("Built-in Clean IP &amp; Anti-DPI Tools", "ابزارهای داخلی ضد DPI و اسکنر IP")}</b>
+      <p>${bi("Discover clean upstream IPs, SmartDNS / DoH routes, and adaptive handshake handling directly from the dashboard.", "یافتن خودکار IP تمیز کلودفلر، DNSهای مقاوم و مسیرهای بهینه بدون نیاز به دانش فنی.")}</p>
+    </div>
+    <div class="soon-feat">
+      <b>&#128272; ${bi("Strict Admin Isolation", "ایزوله‌سازی کامل امنیتی")}</b>
+      <p>${bi("Your Cloudflare Worker control panel remains strictly unreachable across relay paths while staying fast and stealthy.", "پنل مدیریت ورکر از مسیر ترافیک تانل کاملاً مسدود می‌ماند و امنیت کلیدهای شما حفظ می‌شود.")}</p>
+    </div>
+  </div>
+</div>
+<div class="gcard">
+  <div class="gsec">${bi("Meanwhile &mdash; Use Direct Mode Right Now", "هم‌اکنون از حالت مستقیم استفاده کنید")}</div>
+  <p class="muted" style="margin:0 0 10px">${bi(
+    "Your free Cloudflare proxy in Direct Mode (including Per-Operator Fast &amp; Mobile profiles, live SETTINGS_KV tuning, and optional HTTPS mode) is already 100% active. Join our channels for launch announcements:",
+    "پروکسی رایگان کلودفلر شما در حالت مستقیم (شامل لینک‌های آماده هر اپراتور، تنظیم زنده پنل و حالت HTTPS اختیاری) همین الان ۱۰۰٪ فعال است. برای دریافت خبر انتشار نسخه جدید عضو شوید:"
+  )}</p>
+  <div class="nav-group" style="margin-bottom:10px">
+    <a class="navbtn" href="https://t.me/amirdotlog" target="_blank" rel="noopener">&#128226; Telegram: t.me/amirdotlog</a>
+    <a class="navbtn" href="https://www.youtube.com/@amirmarandidev" target="_blank" rel="noopener">&#127909; YouTube: @amirmarandidev</a>
+  </div>
+  <label for="m-direct" class="btn-glow">${bi("&larr; Return to Active Proxy Links (Direct Mode)", "&#8617; بازگشت به لینک‌های فعال پروکسی (حالت مستقیم)")}</label>
+</div>
+<div class="bottom-nav">
+  <div class="nav-group">
+    <label for="m-direct" class="navbtn navbtn-pri">${bi("&larr; Back to Direct Mode", "&#8617; بازگشت به حالت مستقیم")}</label>
+    <a class="navbtn en" href="${escapeHtml(statusHref)}">&#128202; Status &amp; Diagnostics</a>
+    <a class="navbtn fa" href="${escapeHtml(statusHref + "?lang=fa")}">&#128202; وضعیت و عیب‌یابی</a>
+  </div>
+  <a class="navbtn" href="#top">${bi("&uarr; Back to Top", "&uarr; بازگشت به بالا")}</a>
+</div>
+</section>`;
+
+  const body = `${directView}${tunnelView}`;
+  return new Response(
+    bilingualPage(lang === "fa" ? "پنل پروکسی" : "Proxy Panel", lang, body, await unseal(), { modeBar: true, initialMode }),
+    { status: 200, headers: pageHeaders(true) }
+  );
 }
 
-async function serveSetup(host, env, lang, method) {
+async function serveSetup(host, env, lang, method, isLegacySetup = false) {
   // The setup page is documentation for the operator's browser only; every
   // other method gets a plain 404 so the worker does not answer API-style
   // probes with a page that identifies the software.
@@ -2382,6 +2540,10 @@ async function serveSetup(host, env, lang, method) {
         "ADMIN_KEY فعلی کوتاه است. حداقل ۱۶ کاراکتر لازم است."
       )}</div>`
     : "";
+  const panelSuggestedPath = "/" + encodeURIComponent(suggested);
+  const setupHeaderLeft = isLegacySetup
+    ? `<a class="navbtn navbtn-pri en" href="/">&larr; Back to Website</a><a class="navbtn navbtn-pri fa" href="/">&#8617; بازگشت به سایت</a><a class="navbtn en" href="/setup">&#8635; New Key</a><a class="navbtn fa" href="/setup?lang=fa">&#8635; رمز جدید</a>`
+    : `<a class="navbtn en" href="/">&#8635; Generate New Key / Refresh</a><a class="navbtn fa" href="/?lang=fa">&#8635; تولید رمز جدید / رفرش</a>`;
   const body = `<h1>${bi("Proxy setup", "راه‌اندازی پروکسی")}</h1>${problem}
 <div class="card">
 <ol class="en"><li>In the Cloudflare dashboard, open <b>Workers &amp; Pages</b> → this Worker → <b>Settings</b> → <b>Variables and Secrets</b>.</li>
@@ -2394,13 +2556,21 @@ async function serveSetup(host, env, lang, method) {
 <li><b>Deploy</b> را بزنید.</li>
 <li>یک دامنه شخصی در بخش <b>Settings ← Domains &amp; Routes ← Custom Domain</b> متصل کنید (در ایران به دلیل فیلتر بودن <code>workers.dev</code> قویاً توصیه می‌شود).</li>
 <li>آدرس زیر را باز کنید تا پنل و لینک‌های آماده تلگرام را ببینید.</li></ol>
+<p class="muted" style="margin:8px 0 4px;font-size:12px">${bi("Click either box below to select its full value automatically.", "با یک کلیک روی هر کادر زیر، کل متن آن به‌صورت خودکار انتخاب می‌شود.")}</p>
 ${bi("Suggested key", "رمز پیشنهادی")}:<textarea class="one" readonly>${escapeHtml(suggested)}</textarea>
-${bi("Panel address", "آدرس پنل")}:<textarea class="one" readonly>https://${escapeHtml(host)}/${escapeHtml(suggested)}</textarea></div>
+${bi("Panel address", "آدرس پنل")}:<textarea class="one" readonly>https://${escapeHtml(host)}/${escapeHtml(suggested)}</textarea>
+<div style="margin-top:10px">
+  <a class="btn en" href="${escapeHtml(panelSuggestedPath)}">Open Panel (after saving ADMIN_KEY &amp; Deploy)</a>
+  <a class="btn fa" href="${escapeHtml(panelSuggestedPath + "?lang=fa")}">ورود به پنل (پس از ذخیره ADMIN_KEY و Deploy)</a>
+  ${isLegacySetup
+    ? `<a class="btn btn-sec en" href="/">&larr; Back to Website</a><a class="btn btn-sec fa" href="/">&#8617; بازگشت به سایت</a>`
+    : `<a class="btn btn-sec en" href="/">&#8635; Check Setup Status / Refresh</a><a class="btn btn-sec fa" href="/?lang=fa">&#8635; بررسی وضعیت راه‌اندازی / رفرش</a>`}
+</div></div>
 <p class="muted">${bi(
     "Keep this key private. Anyone who has it can open your panel. If you reload this page, a new key is suggested; use the one you actually saved in Cloudflare.",
     "این رمز را جایی امن نگه دارید. هر کس آن را داشته باشد به پنل دسترسی دارد. با رفرش صفحه رمز جدیدی پیشنهاد می‌شود؛ همان رمزی را استفاده کنید که در کلودفلر ذخیره کرده‌اید."
   )}</p>`;
-  return new Response(bilingualPage(lang === "fa" ? "راه‌اندازی پروکسی" : "Proxy Setup", lang, body, await unseal()), { status: 200, headers: pageHeaders() });
+  return new Response(bilingualPage(lang === "fa" ? "راه‌اندازی پروکسی" : "Proxy Setup", lang, body, await unseal(), { headerLeft: setupHeaderLeft }), { status: 200, headers: pageHeaders() });
 }
 
 function fmtBytes(value) {
@@ -2468,9 +2638,12 @@ async function probeDcs(cfg) {
 
 // Admin status & diagnostics page: /<ADMIN_KEY>/status  (add ?probe=1 for a DC check)
 // Never prints ADMIN_KEY, SECRET, bearer tokens, bridge URLs, or client IPs.
-async function serveStatus(cfg, host, lang, wantsProbe, cfMeta) {
+async function serveStatus(cfg, host, lang, wantsProbe, cfMeta, trailingSlash = false) {
   STATS.statusViews++;
   logEvent("status_view", host, [cfg.adminKey, cfg.secretHex]);
+  // Relative URLs guarantee ADMIN_KEY is NEVER embedded in /status HTML.
+  const backBase = trailingSlash ? "../" : "./";
+  const statusSelf = trailingSlash ? "../status" : "status";
   const probe = wantsProbe ? await probeDcs(cfg) : null;
   const secretMode = cfg.secretDerived
     ? bi("derived from ADMIN_KEY", "مشتق‌شده از ADMIN_KEY")
@@ -2573,24 +2746,45 @@ async function serveStatus(cfg, host, lang, wantsProbe, cfMeta) {
   )}</p>`;
 
   const probeBlock = probe
-    ? `<div class="card"><b>${bi("Cloudflare → Telegram DC probe (Stage 5 only)", "تست دسترسی کلودفلر به دیتاسنترهای تلگرام (فقط مرحله ۵)")}</b>${probeDisclaimer}<table><tr><th>${bi("DC", "دیتاسنتر")}</th><th>${bi("IP", "آی‌پی")}</th><th>${bi("Port", "پورت")}</th><th>${bi("Result", "نتیجه")}</th></tr>${probe.map((r) => `<tr><td>DC${r.dc}</td><td><code>${escapeHtml(r.ip)}</code></td><td>${r.port}</td><td class="${r.ok ? "ok" : "bad"}">${r.ok ? bi("OK", "موفق") : bi("FAIL", "ناموفق")} (${r.ms} ${bi("ms", "میلی‌ثانیه")})</td></tr>`).join("")}</table></div>`
-    : `<div class="card"><a class="plain en" href="?probe=1">Run Cloudflare → Telegram DC probe (Stage 5 only)</a><a class="plain fa" href="?probe=1&amp;lang=fa">اجرای تست دسترسی کلودفلر به دیتاسنترهای تلگرام (فقط مرحله ۵)</a>${probeDisclaimer}</div>`;
+    ? `<div class="card"><b>${bi("Cloudflare → Telegram DC probe (Stage 5 only)", "تست دسترسی کلودفلر به دیتاسنترهای تلگرام (فقط مرحله ۵)")}</b>
+<div class="probe-actions" style="margin-top:8px"><a class="plain en" href="?probe=1">&#8635; Run DC Probe Again</a><a class="plain fa" href="?probe=1&amp;lang=fa">&#8635; اجرای مجدد تست DC</a><a class="navbtn en" href="${statusSelf}">&#10005; Clear Probe</a><a class="navbtn fa" href="${statusSelf}?lang=fa">&#10005; بستن نتیجه تست</a></div>${probeDisclaimer}
+<div class="tscroll"><table><tr><th>${bi("DC", "دیتاسنتر")}</th><th>${bi("IP", "آی‌پی")}</th><th>${bi("Port", "پورت")}</th><th>${bi("Result", "نتیجه")}</th></tr>${probe.map((r) => `<tr><td>DC${r.dc}</td><td><code>${escapeHtml(r.ip)}</code></td><td>${r.port}</td><td class="${r.ok ? "ok" : "bad"}">${r.ok ? bi("OK", "موفق") : bi("FAIL", "ناموفق")} (${r.ms} ${bi("ms", "میلی‌ثانیه")})</td></tr>`).join("")}</table></div></div>`
+    : `<div class="card"><div class="probe-actions"><a class="plain en" href="?probe=1">Run Cloudflare → Telegram DC probe (Stage 5 only)</a><a class="plain fa" href="?probe=1&amp;lang=fa">اجرای تست دسترسی کلودفلر به دیتاسنترهای تلگرام (فقط مرحله ۵)</a></div>${probeDisclaimer}</div>`;
 
   const logRows = LOG.slice(-60).reverse().map((e) => `<tr><td>${new Date(e.t).toISOString().slice(11, 19)}</td><td><code>${escapeHtml(e.event)}</code></td><td>${escapeHtml(e.detail)}</td></tr>`).join("");
-  const logsBlock = `<div class="card"><b>${bi("Recent sanitized events", "رویدادهای اخیر (پاک‌سازی‌شده)")}</b> <span class="muted">${bi("(newest first, isolate RAM only — no keys, secrets, tokens, bridge URLs, or IPs)", "(جدیدترین اول، فقط حافظه همین ایزوله — بدون کلید، سکرت، توکن، URL کامل bridge یا IP کاربر)")}</span><table><tr><th>${bi("UTC", "زمان (UTC)")}</th><th>${bi("Event", "رویداد")}</th><th>${bi("Detail", "جزئیات")}</th></tr>${logRows || `<tr><td colspan="3">-</td></tr>`}</table></div>`;
+  const logsBlock = `<div class="card"><b>${bi("Recent sanitized events", "رویدادهای اخیر (پاک‌سازی‌شده)")}</b> <span class="muted">${bi("(newest first, isolate RAM only — no keys, secrets, tokens, bridge URLs, or IPs)", "(جدیدترین اول، فقط حافظه همین ایزوله — بدون کلید، سکرت، توکن، URL کامل bridge یا IP کاربر)")}</span><div class="tscroll"><table><tr><th>${bi("UTC", "زمان (UTC)")}</th><th>${bi("Event", "رویداد")}</th><th>${bi("Detail", "جزئیات")}</th></tr>${logRows || `<tr><td colspan="3">-</td></tr>`}</table></div></div>`;
+
+  const statusHeaderLeft = `<a class="navbtn navbtn-pri en" href="${backBase}">&larr; Back to Panel</a>`
+    + `<a class="navbtn navbtn-pri fa" href="${backBase}?lang=fa">&#8617; بازگشت به پنل</a>`
+    + `<a class="navbtn navbtn-tun en" href="${backBase}?mode=tunnel">&#9889; Tunnel Mode (Soon)</a>`
+    + `<a class="navbtn navbtn-tun fa" href="${backBase}?mode=tunnel&amp;lang=fa">&#9889; حالت تانل (به‌زودی)</a>`
+    + `<a class="navbtn en" href="${statusSelf}">&#8635; Refresh</a>`
+    + `<a class="navbtn fa" href="${statusSelf}?lang=fa">&#8635; به‌روزرسانی</a>`;
+
+  const kpiStrip = `<div class="kpi-grid">
+  <div class="kpi"><div class="kpi-lbl">${bi("WS Sessions", "نشست‌های WS")}</div><div class="kpi-val">${STATS.sessionsActive} / ${STATS.sessions}</div><div class="kpi-sub">${bi("active / total (isolate)", "فعال / کل (این ایزوله)")}</div></div>
+  <div class="kpi"><div class="kpi-lbl">${bi("Traffic (Up / Down)", "ترافیک (ارسال / دریافت)")}</div><div class="kpi-val">${escapeHtml(fmtBytes(STATS.bytesUp))} / ${escapeHtml(fmtBytes(STATS.bytesDown))}</div><div class="kpi-sub">${bi("streams: " + STATS.streams, "استریم‌ها: " + STATS.streams)}</div></div>
+  <div class="kpi"><div class="kpi-lbl">${bi("Telegram DC Dial", "اتصال به DC تلگرام")}</div><div class="kpi-val"><span class="ok">${STATS.dcOk}</span> / <span class="${STATS.dcFails ? "bad" : "muted"}">${STATS.dcFails}</span></div><div class="kpi-sub">${bi("ok / fail", "موفق / ناموفق")}</div></div>
+  <div class="kpi"><div class="kpi-lbl">${bi("Edge PoP &amp; Uptime", "لبه کلودفلر و آپتایم")}</div><div class="kpi-val">${escapeHtml(edgeColo)}</div><div class="kpi-sub">${escapeHtml(fmtDuration(Date.now() - ISOLATE_START))}</div></div>
+</div>`;
 
   const body = `<h1>${bi("Proxy status &amp; diagnostics", "وضعیت و عیب‌یابی پروکسی")}</h1>
+${kpiStrip}
 <div class="card warn"><b>${bi("Isolate-local memory limit:", "محدودیت حافظه محلی ایزوله:")}</b> ${bi(
     "All counters and logs below exist ONLY in this single Cloudflare Worker isolate's RAM. Cloudflare runs multiple isolates across edge locations and recycles them at any time. Seeing 0 here can happen if Telegram routed to a different isolate than your browser. No client IP addresses, ADMIN_KEY, secrets, tokens, or full bridge URLs are ever stored.",
     "تمامی شمارنده‌ها و لاگ‌های زیر فقط در حافظه RAM همین ایزوله کلودفلر نگهداری می‌شوند، با بازیافت ایزوله صفر می‌شوند و بین سرورها یا ایزوله‌های دیگر مشترک نیستند. صفر بودن شمارنده‌ها می‌تواند به دلیل اتصال تلگرام به یک ایزوله دیگر کلودفلر نیز باشد. هیچ IP کاربر، ADMIN_KEY، سکرت، توکن یا URL کامل bridge ذخیره نمی‌شود."
   )}</div>
 ${carrierWarningCard(cfg)}
-<div class="card"><b>${bi("Configuration", "پیکربندی")}</b><table>${infoRows}</table></div>
-<div class="card"><b>${bi("5-Stage Connection Diagnostics", "تشخیص مرحله‌به‌مرحله خطای اتصال")}</b><table><tr><th>${bi("Stage", "مرحله")}</th><th>${bi("Counters (this isolate)", "شمارنده‌ها (همین ایزوله)")}</th><th>${bi("Interpretation", "تفسیر")}</th></tr>${stageRows}</table></div>
-<div class="card"><b>${bi("Traffic &amp; isolate summary", "خلاصه ترافیک و ایزوله")}</b><table>${statsRows}</table></div>
+<div class="card"><b>${bi("Configuration", "پیکربندی")}</b><div class="tscroll"><table>${infoRows}</table></div></div>
+<div class="card"><b>${bi("5-Stage Connection Diagnostics", "تشخیص مرحله‌به‌مرحله خطای اتصال")}</b><div class="tscroll"><table><tr><th>${bi("Stage", "مرحله")}</th><th>${bi("Counters (this isolate)", "شمارنده‌ها (همین ایزوله)")}</th><th>${bi("Interpretation", "تفسیر")}</th></tr>${stageRows}</table></div></div>
+<div class="card"><b>${bi("Traffic &amp; isolate summary", "خلاصه ترافیک و ایزوله")}</b><div class="tscroll"><table>${statsRows}</table></div></div>
 ${probeBlock}
-${logsBlock}`;
-  return new Response(bilingualPage(lang === "fa" ? "وضعیت و عیب‌یابی پروکسی" : "Proxy Status", lang, body, await unseal()), { status: 200, headers: pageHeaders() });
+${logsBlock}
+<div class="bottom-nav">
+  <div class="nav-group">${statusHeaderLeft}</div>
+  <a class="navbtn" href="#top">${bi("&uarr; Back to Top", "&uarr; بازگشت به بالا")}</a>
+</div>`;
+  return new Response(bilingualPage(lang === "fa" ? "وضعیت و عیب‌یابی پروکسی" : "Proxy Status", lang, body, await unseal(), { headerLeft: statusHeaderLeft }), { status: 200, headers: pageHeaders() });
 }
 
 async function issueToken(cfg, kind, ttl, mode) {
@@ -4381,7 +4575,7 @@ async function handleRequest(request, env, ctx) {
   }
   // Configured with SECRET only (older setup, no ADMIN_KEY yet): the site stays
   // camouflaged, but /setup explains how to add ADMIN_KEY. It reveals no secret.
-  if (!cfg.adminKey && url.pathname === "/setup") return await serveSetup(host, env, lang, request.method);
+  if (!cfg.adminKey && url.pathname === "/setup") return await serveSetup(host, env, lang, request.method, true);
 
   // Admin panel: https://host/<ADMIN_KEY>  (or legacy ?create-secret&key=<ADMIN_KEY>)
   // Admin status & logs: https://host/<ADMIN_KEY>/status  (?probe=1 runs a DC check)
@@ -4404,11 +4598,11 @@ async function handleRequest(request, env, ctx) {
     }
     if (route === "status") {
       const freshCfg = (await getRuntime(env, true)) || cfg;
-      return await serveStatus(freshCfg, host, lang, url.searchParams.get("probe") === "1", request.cf);
+      return await serveStatus(freshCfg, host, lang, url.searchParams.get("probe") === "1", request.cf, url.pathname.endsWith("/"));
     }
     if (route === "panel") {
       const freshCfg = (await getRuntime(env, true)) || cfg;
-      return await servePanel(freshCfg, host, port, lang, url.searchParams.get("saved") || "");
+      return await servePanel(freshCfg, host, port, lang, url.searchParams.get("saved") || "", url.searchParams.get("mode") || "");
     }
   }
 
