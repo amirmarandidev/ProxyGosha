@@ -148,7 +148,7 @@ const ME_CONSTANTS = {
 const HTTPS_PORTS = [443, 2053, 2083, 2087, 2096, 8443];
 
 // Release version of this worker build (shown on the admin status page).
-const VERSION = "1.6.0";
+const VERSION = "1.6.2";
 
 const CONFIG = {
   secretHex: "",                // Overridden by env.SECRET (32 hex or dd+32 hex)
@@ -1921,10 +1921,10 @@ const PAGE_STYLE = "*,*::before,*::after{box-sizing:border-box}html{scroll-behav
   + ".soon-orb{width:13px;height:13px;border-radius:50%;flex:none;margin-top:6px;background:linear-gradient(135deg,#6366f1,#0ea5e9);box-shadow:0 0 0 5px rgba(99,102,241,.22),0 0 14px rgba(14,165,233,.45);animation:soonPulse 2.4s ease-in-out infinite}"
   + ".soon-title{font-size:14.5px;font-weight:800;color:#1e1b4b;display:flex;align-items:center;flex-wrap:wrap;gap:6px}"
   + ".soon-desc{font-size:12.5px;color:#334155;margin:3px 0 0;line-height:1.55}"
-  + ".soon-cta{display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:11px;font-size:12.5px;font-weight:700;background:linear-gradient(135deg,#4f46e5,#0284c7);color:#fff;cursor:pointer;user-select:none;box-shadow:0 6px 18px rgba(79,70,229,.28);transition:transform .16s ease,filter .18s ease}"
+  + ".soon-cta{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 15px;border-radius:11px;font-size:12.5px;font-weight:700;background:linear-gradient(135deg,#4f46e5,#0284c7);color:#fff;cursor:pointer;user-select:none;box-shadow:0 6px 18px rgba(79,70,229,.28);transition:transform .16s ease,filter .18s ease}"
   + ".soon-cta:hover{transform:translateY(-1px);filter:brightness(1.08)}"
   + "#l-fa:checked~.shell main{direction:rtl;font-family:Tahoma,system-ui,sans-serif}#l-fa:checked~.shell .kpi-val{text-align:end}#l-en:checked~.shell nav.lang label[for=l-en],#l-fa:checked~.shell nav.lang label[for=l-fa]{background:#dbeafe;font-weight:700}"
-  + "#m-direct:checked~.shell .view-tunnel{display:none}#m-tunnel:checked~.shell .view-direct{display:none}"
+  + "#m-direct:checked~.shell .view-tunnel{display:none}#m-tunnel:checked~.shell .view-direct,#m-tunnel:checked~.shell .soon-bar{display:none}"
   + "#m-direct:checked~.shell .mode-switch label.ms-direct{background:#2a9df4;color:#fff;box-shadow:0 2px 8px rgba(42,157,244,.32)}"
   + "#m-tunnel:checked~.shell{background:radial-gradient(680px circle at 12% 6%,rgba(56,189,248,.22),transparent 58%),radial-gradient(620px circle at 88% 12%,rgba(129,140,248,.24),transparent 58%),radial-gradient(700px circle at 50% 98%,rgba(16,185,129,.14),transparent 60%),linear-gradient(155deg,#040814 0%,#0b132b 48%,#071120 100%);color:#e6eefb}"
   + "#m-tunnel:checked~.shell .topbar{background:rgba(15,23,42,.66);backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);border:1px solid rgba(148,163,184,.22);box-shadow:0 14px 36px rgba(2,6,23,.48),inset 0 1px 0 rgba(255,255,255,.12)}"
@@ -1936,19 +1936,21 @@ const PAGE_STYLE = "*,*::before,*::after{box-sizing:border-box}html{scroll-behav
   + "#l-en:checked~#m-tunnel:checked~.shell nav.lang label[for=l-en],#l-fa:checked~#m-tunnel:checked~.shell nav.lang label[for=l-fa]{background:rgba(56,189,248,.22);color:#e0f2fe;border:1px solid rgba(56,189,248,.35)}"
   + ".gcard{background:rgba(15,23,42,.56);backdrop-filter:blur(24px) saturate(175%);-webkit-backdrop-filter:blur(24px) saturate(175%);border:1px solid rgba(148,163,184,.22);border-radius:18px;padding:18px 20px;margin:14px 0;box-shadow:0 20px 50px rgba(2,6,23,.52),inset 0 1px 0 rgba(255,255,255,.12)}"
   + ".gcard-hero{background:linear-gradient(135deg,rgba(14,165,233,.16),rgba(99,102,241,.18) 55%,rgba(168,85,247,.12));border-color:rgba(129,140,248,.36)}"
+  + ".tun-live-slot{padding:12px 0;margin:12px 0;border:0;border-top:1px solid rgba(148,163,184,.22);border-radius:0;background:none;box-shadow:none}"
+  + ".tun-live-slot .soon-title{color:#f8fafc}.tun-live-slot .soon-desc{color:#cbd5e1}"
   + ".gtitle{font-size:24px;font-weight:850;margin:0;letter-spacing:-.01em;background:linear-gradient(90deg,#f8fafc,#7dd3fc,#c7d2fe);-webkit-background-clip:text;background-clip:text;color:transparent}"
   + ".gsub{color:#cbd5e1;font-size:13.5px;margin:8px 0 12px;line-height:1.7}.gsec{font-size:15px;font-weight:750;color:#f1f5f9;margin:0 0 8px;display:flex;align-items:center;flex-wrap:wrap;gap:7px}"
   + ".tun-hero-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 14px;margin-bottom:6px}"
   + ".gbadge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:3px 11px;border-radius:999px;background:rgba(148,163,184,.16);border:1px solid rgba(148,163,184,.28);color:#e2e8f0}"
   + ".gbadge-soon{background:linear-gradient(135deg,rgba(99,102,241,.35),rgba(14,165,233,.32));border-color:rgba(165,180,252,.55);color:#e0e7ff;box-shadow:0 0 22px rgba(99,102,241,.28)}"
   + ".gbadge-cyan{background:rgba(14,165,233,.18);border-color:rgba(56,189,248,.45);color:#bae6fd}"
-  + ".tflow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:12px 0 4px;direction:ltr}.tchip{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(148,163,184,.24);color:#e2e8f0}.tchip-hi{background:linear-gradient(135deg,rgba(99,102,241,.32),rgba(14,165,233,.28));border-color:rgba(165,180,252,.52);color:#fff;box-shadow:0 0 18px rgba(99,102,241,.22)}.tarr{color:#7dd3fc;font-weight:700}"
+  + ".tflow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:12px 0 4px;direction:ltr}.tchip{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(148,163,184,.24);color:#e2e8f0;max-width:100%;overflow-wrap:anywhere}.tchip-hi{background:linear-gradient(135deg,rgba(99,102,241,.32),rgba(14,165,233,.28));border-color:rgba(165,180,252,.52);color:#fff;box-shadow:0 0 18px rgba(99,102,241,.22)}.tarr{color:#7dd3fc;font-weight:700}"
   + ".soon-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}"
   + ".soon-feat{background:rgba(2,6,23,.48);border:1px solid rgba(148,163,184,.2);border-radius:14px;padding:14px 15px;transition:border-color .18s ease,transform .15s ease}"
   + ".soon-feat:hover{border-color:rgba(125,211,252,.42);transform:translateY(-1px)}"
   + ".soon-feat b{display:flex;align-items:center;gap:7px;font-size:14px;color:#f8fafc;margin-bottom:5px}"
   + ".soon-feat p{margin:0;font-size:12.5px;color:#cbd5e1;line-height:1.6}"
-  + "#m-tunnel:checked~.shell .view-tunnel .muted{color:#94a3b8}#m-tunnel:checked~.shell .view-tunnel .navbtn{background:rgba(255,255,255,.08);color:#e2e8f0;border-color:rgba(148,163,184,.26)}#m-tunnel:checked~.shell .view-tunnel .navbtn:hover{background:rgba(56,189,248,.2);border-color:rgba(125,211,252,.45);color:#fff}#m-tunnel:checked~.shell .view-tunnel .navbtn-pri{background:linear-gradient(135deg,rgba(14,165,233,.24),rgba(99,102,241,.24));color:#e0f2fe;border-color:rgba(56,189,248,.45)}#m-tunnel:checked~.shell .view-tunnel .bottom-nav{border-top-color:rgba(148,163,184,.2)}#m-tunnel:checked~.shell .view-tunnel .btn-glow{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 16px;border-radius:12px;font-size:14px;font-weight:750;background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;cursor:pointer;box-shadow:0 10px 26px rgba(56,189,248,.28);margin-top:8px}#m-tunnel:checked~.shell footer.credit{color:rgba(203,213,225,.6)}#m-tunnel:checked~.shell footer.credit a{color:#93c5fd}"
+  + "#m-tunnel:checked~.shell .view-tunnel .muted{color:#94a3b8}#m-tunnel:checked~.shell .view-tunnel .navbtn{min-height:44px;background:rgba(255,255,255,.08);color:#e2e8f0;border-color:rgba(148,163,184,.26)}#m-tunnel:checked~.shell .view-tunnel .navbtn:hover{background:rgba(56,189,248,.2);border-color:rgba(125,211,252,.45);color:#fff}#m-tunnel:checked~.shell .view-tunnel .navbtn-pri{background:linear-gradient(135deg,rgba(14,165,233,.24),rgba(99,102,241,.24));color:#e0f2fe;border-color:rgba(56,189,248,.45)}#m-tunnel:checked~.shell .view-tunnel .bottom-nav{border-top-color:rgba(148,163,184,.2)}#m-tunnel:checked~.shell .view-tunnel .btn-glow{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 16px;border-radius:12px;font-size:14px;font-weight:750;background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;cursor:pointer;box-shadow:0 10px 26px rgba(56,189,248,.28);margin-top:8px}#m-tunnel:checked~.shell footer.credit{color:rgba(203,213,225,.6)}#m-tunnel:checked~.shell footer.credit a{color:#93c5fd}"
   + "@media(max-width:640px){.fgrid,.soon-grid{grid-template-columns:1fr}.kpi-grid{grid-template-columns:1fr 1fr}.topbar{top:6px;justify-content:center}.soon-bar{padding:12px 14px}}"
   + "pre{background:#f0f2f5;padding:10px 12px;border-radius:10px;overflow-x:auto;font-size:11.5px;line-height:1.55}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 9px;border-bottom:1px solid #e5e7eb;text-align:start;vertical-align:top}th{font-weight:600;white-space:nowrap}.ok{color:#15803d;font-weight:700}.bad{color:#b91c1c;font-weight:700}a.plain{color:#2563eb;text-decoration:none;font-weight:600}a.plain:hover{text-decoration:underline}"
   + ".fa{display:none}#l-fa:checked~.shell span.fa,#l-fa:checked~.shell a.plain.fa{display:inline}#l-fa:checked~.shell .probe-actions a.plain.fa,#l-fa:checked~.shell a.navbtn.fa{display:inline-flex}#l-fa:checked~.shell div.fa,#l-fa:checked~.shell p.fa,#l-fa:checked~.shell ol.fa,#l-fa:checked~.shell ul.fa,#l-fa:checked~.shell h1.fa,#l-fa:checked~.shell h2.fa,#l-fa:checked~.shell form.fa,#l-fa:checked~.shell a.btn.fa{display:block}#l-en:checked~.shell .fa,#l-fa:checked~.shell .en{display:none!important}";
@@ -2458,6 +2460,18 @@ ${compatNotice}
   <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px">
     <span class="gbadge gbadge-cyan">${bi("Next Major Update", "آپدیت بزرگ بعدی")}</span>
     <span class="gbadge">${bi("Under Final Testing", "در حال تست نهایی")}</span>
+  </div>
+  <div class="tun-live-slot">
+    <div class="soon-left">
+      <span class="soon-orb" aria-hidden="true"></span>
+      <div>
+        <div class="soon-title">${bi("Tunnel Mode (Bridge Relay)", "حالت تانل (Tunnel Mode)")} <span class="badge badge-soon">${bi("Coming Soon", "به‌زودی")}</span></div>
+        <p class="soon-desc">${bi(
+          "Direct Cloudflare proxy mode works right now with zero server. Live connection status, instant ON/OFF switching, and domestic bridge relay support will appear right in this slot.",
+          "حالت مستقیم کلودفلر هم‌اکنون بدون نیاز به سرور فعال است. نوار زنده وضعیت اتصال، سوییچ آنی خاموش/روشن و اتصال به سرور پل در آپدیت بعدی در همین بخش فعال می‌شود."
+        )}</p>
+      </div>
+    </div>
   </div>
   <p class="gsub">${bi(
     "We are building a dedicated domestic bridge architecture for ProxyGosha so your traffic stays fast and resilient even when direct access to Cloudflare is throttled or filtered.",

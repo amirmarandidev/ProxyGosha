@@ -43,17 +43,20 @@
 
 ---
 
-## ✨ What's New in v1.6.0
+## ✨ What's New in v1.6.2
 
-- 🔮 **New Dual-Mode Control Panel & "Tunnel Mode — Coming Soon" Preview:** ProxyGosha now features a refreshed sticky header and top teaser bar letting you switch smoothly between **Direct Mode** *(100% active right now on Cloudflare's free tier, zero server needed)* and a dark Glassmorphism **⚡ Tunnel Mode (Coming Soon)** preview — showcasing upcoming domestic bridge relay support, live status monitoring, and Smart Anti-DPI tools currently in final testing.
-- 🧭 **Refreshed UX & Universal Navigation (Zero-JS):** Sticky frosted header bar, consistent **Back / Refresh / Top** navigation across your panel, `/status`, and `/setup`, one-click select-all textboxes, and responsive **4-card KPI stats** on `/status` *(using relative links so `ADMIN_KEY` never appears in `/status` HTML)*.
-- 📶 **Ready-to-use links for every network type (zero extra setup):** Separate ready links for **Fast / Home Internet**, **Mobile Single-Channel** (great when a mobile carrier throttles upload or drops parallel connections), **Mobile Multi-Channel**, and optional **HTTPS-Only** (when WebSocket is blocked).
+- 🎨 **Unified Tunnel Mode Hero Slot & Mobile Layout Polish (Zero-JS):** Switched the Tunnel Mode preview banner cleanly into an integrated hero status slot (eliminating duplicate card borders/buttons on mode switch), added wrapped flow chips across small screens, and enlarged touch-friendly controls (`44px` min height) while keeping **Tunnel Mode** in **Coming Soon** preview.
+- 🔮 **Dual-Mode Control Panel (`Direct Mode` + `Tunnel Mode — Coming Soon`):** Sticky frosted header bar lets you switch smoothly between **Direct Mode** *(100% active right now on Cloudflare's free tier, zero server needed)* and the dark Glassmorphism **⚡ Tunnel Mode (Coming Soon)** preview.
+- 🧭 **Universal Navigation & `/status` KPI Cards:** Consistent **Back / Refresh / Top** navigation across your panel, `/status`, and `/setup`, one-click select-all textboxes, and responsive **4-card KPI stats** on `/status` *(using relative links so `ADMIN_KEY` never appears in `/status` HTML)*.
+- 📶 **Ready-to-use links for every network type (zero extra setup):** Separate ready links for **Fast / Home Internet**, **Mobile Single-Channel**, **Mobile Multi-Channel**, and optional **HTTPS-Only** (when WebSocket is blocked and `PROXY_DO` is bound).
 - 🎛️ **Change settings live from your panel (optional free KV):** Attach a free Cloudflare KV (`SETTINGS_KV`, takes 30 seconds, no credit card) to switch your main link live directly from the panel without redeploying.
 - 🕵️ **Better camouflage & 5-stage `/status` diagnostics:** Automated probes checking hidden routes see the normal website, and `/status` breaks down every stage cleanly without ever storing passwords, secrets, or user IPs.
 - ✅ **100% free & backward compatible:** Direct Mode keeps running completely free with no server required, and all existing links keep working.
 
 <details>
-<summary><b>Previous releases (v1.5.1, v1.2.3 &amp; v1.2.2)</b></summary>
+<summary><b>Previous releases (v1.6.0, v1.5.1, v1.2.3 &amp; v1.2.2)</b></summary>
+
+- **v1.6.0:** Introduced the Dual-Mode Control Panel (`Direct Mode` ↔ Glassmorphism `Tunnel Mode — Coming Soon` teaser), sticky frosted topbar, universal relative navigation, and 4-card KPI stats on `/status`.
 
 - **v1.5.1:** Added Per-Operator Profile links (`fast`, `mobile-mux`, `mobile-lanes`, `https-do`), live Panel settings via optional free `SETTINGS_KV`, mobile low-upload pacing, anti-probing hardening, and 5-stage `/status` diagnostics.
 - **v1.2.3:** Fixed Cloudflare **Error 1101** by wrapping every route safely so unexpected errors show the normal decoy page instead of a Cloudflare crash screen, improved error logging, and made `DECOY_URL` safer for unusual HTTP status codes.
